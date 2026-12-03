@@ -1,61 +1,176 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Obsidian Spectroscope | G1472</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian Spectroscope — G1472</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="app">
+    <header id="hud" class="hud hidden" aria-label="Game Status HUD">
+      <div class="hud-group hud-left">
+        <div class="hud-badge">
+          <span class="hud-label">QUARRY SECTOR</span>
+          <span id="hud-level" class="hud-value">LVL 1 · The Calm Quarry</span>
+        </div>
+        <div class="hud-badge">
+          <span class="hud-label">VITRIC INTEGRITY</span>
+          <div id="hud-health" class="health-pips" aria-label="Player Integrity">
+            <span class="pip active"></span>
+            <span class="pip active"></span>
+            <span class="pip active"></span>
+          </div>
+        </div>
+      </div>
 
-    <div class="game-container">
+      <div class="hud-group hud-center">
+        <div class="hud-badge spectro-panel">
+          <span class="hud-label">SPECTROSCOPE BAND [1·2·3]</span>
+          <div class="band-selector" role="group" aria-label="Spectral Bands">
+            <button id="btn-band-1" class="band-btn band-red active" data-band="red" title="Red Band (Key 1)">
+              <span class="band-key">1</span>
+              <span class="band-swatch"></span>
+              <span>RED</span>
+            </button>
+            <button id="btn-band-2" class="band-btn band-green" data-band="green" title="Green Band (Key 2)">
+              <span class="band-key">2</span>
+              <span class="band-swatch"></span>
+              <span>GREEN</span>
+            </button>
+            <button id="btn-band-3" class="band-btn band-blue" data-band="blue" title="Blue Band (Key 3)">
+              <span class="band-key">3</span>
+              <span class="band-swatch"></span>
+              <span>BLUE</span>
+            </button>
+          </div>
+        </div>
+      </div>
 
-        <header class="top-bar">
-            <div>
-                <h1>OBSIDIAN SPECTROSCOPE</h1>
-                <p>G1472 | The Volcanic Glass Adventure</p>
+      <div class="hud-group hud-right">
+        <div class="hud-badge">
+          <span class="hud-label">OBJECTIVE</span>
+          <span id="hud-objective" class="hud-value">Locks: 0 / 1</span>
+        </div>
+        <div class="hud-badge">
+          <span class="hud-label">SHADOW ECHO</span>
+          <span id="hud-shadow" class="hud-value shadow-dormant">DORMANT</span>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-mute" class="icon-btn" title="Toggle Audio (M)" aria-label="Toggle Audio">🔊</button>
+          <button id="btn-pause" class="action-btn" title="Pause (P / Esc)">Pause</button>
+          <button id="btn-restart" class="action-btn danger" title="Instant Restart (R)">Restart</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="stage-wrapper">
+      <canvas id="game-canvas" width="960" height="540" aria-label="Obsidian Spectroscope Game Canvas"></canvas>
+
+      <!-- Main Menu Overlay -->
+      <section id="overlay-menu" class="overlay active">
+        <div class="modal-card menu-card">
+          <div class="tag-pill">G1472 · DISPERSE-DRIVEN ADVENTURE</div>
+          <h1 class="game-title">OBSIDIAN SPECTROSCOPE</h1>
+          <p class="subtitle">
+            Disperse prism light into spectral bands to align absorption lines with elemental locks.
+            Outmaneuver your own shadow—it retraces your exact path exactly three seconds behind you.
+          </p>
+
+          <div class="controls-grid">
+            <div class="control-item">
+              <div class="kbd-row"><kbd>W A S D</kbd> / <kbd>Arrows</kbd></div>
+              <span>Navigate Quarry</span>
             </div>
-            <button id="restartBtn">↻ Restart</button>
-        </header>
-
-        <div class="hud">
-            <div>LEVEL: <span id="level">1</span></div>
-            <div>LOCKS: <span id="locks">0 / 1</span></div>
-            <div>SPECTRUM: <span id="spectrum">RED</span></div>
-            <div>SHADOW: <span id="shadowStatus">ACTIVE</span></div>
-        </div>
-
-        <div class="canvas-wrapper">
-            <canvas id="gameCanvas" width="900" height="520"></canvas>
-
-            <div class="overlay" id="overlay">
-                <div class="overlay-content">
-                    <h2 id="overlayTitle">OBSIDIAN SPECTROSCOPE</h2>
-                    <p id="overlayMessage">
-                        Enter the volcanic glass quarry and master the light.
-                    </p>
-                    <button id="startBtn">START ADVENTURE</button>
-                </div>
+            <div class="control-item">
+              <div class="kbd-row"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> / <kbd>Wheel</kbd></div>
+              <span>Select Spectral Band</span>
             </div>
+            <div class="control-item">
+              <div class="kbd-row"><kbd>Space</kbd> / <kbd>Click</kbd></div>
+              <span>Fire Spectroscope</span>
+            </div>
+            <div class="control-item">
+              <div class="kbd-row"><kbd>P</kbd> Pause · <kbd>R</kbd> Restart</div>
+              <span>Quick Controls</span>
+            </div>
+          </div>
+
+          <div class="menu-buttons">
+            <button id="btn-start" class="primary-btn">Enter Level 1: The Calm Quarry</button>
+            <button id="btn-start-lvl2" class="secondary-btn">Jump to Level 2: The Fractured Quarry</button>
+          </div>
         </div>
+      </section>
 
-        <div class="instructions">
-            <span>↑ ↓ ← → / WASD : Move</span>
-            <span>SPACE : Spectroscope</span>
-            <span>1 / 2 / 3 : Change Spectrum</span>
-            <span>ESC : Pause</span>
+      <!-- Pause Overlay -->
+      <section id="overlay-pause" class="overlay">
+        <div class="modal-card">
+          <div class="tag-pill">EXPEDITION PAUSED</div>
+          <h2>Prism Suspended</h2>
+          <p class="subtitle">Your 3-second shadow echo is frozen in time until you resume.</p>
+          <div class="menu-buttons">
+            <button id="btn-resume" class="primary-btn">Resume Expedition</button>
+            <button id="btn-pause-restart" class="secondary-btn">Restart Level</button>
+            <button id="btn-pause-menu" class="ghost-btn">Return to Main Menu</button>
+          </div>
         </div>
+      </section>
 
-        <div class="objective">
-            <h3>MISSION OBJECTIVE</h3>
-            <p id="objective">
-                Activate the elemental lock using the correct spectral band.
-            </p>
+      <!-- Level Completed Overlay -->
+      <section id="overlay-level-complete" class="overlay">
+        <div class="modal-card success-card">
+          <div class="tag-pill">SECTOR CALIBRATED</div>
+          <h2 id="complete-title">The Calm Quarry Cleared</h2>
+          <p id="complete-desc" class="subtitle">
+            Absorption lines aligned. Deeper volcanic glass caverns await ahead, where cleavage planes fracture underfoot.
+          </p>
+          <div id="complete-stats" class="stats-row"></div>
+          <div class="menu-buttons">
+            <button id="btn-next-level" class="primary-btn">Proceed to Level 2: The Fractured Quarry</button>
+            <button id="btn-replay-level" class="secondary-btn">Replay Level 1</button>
+          </div>
         </div>
+      </section>
 
-    </div>
+      <!-- Game Over Overlay -->
+      <section id="overlay-gameover" class="overlay">
+        <div class="modal-card danger-card">
+          <div class="tag-pill danger-pill">RESONANCE SHATTERED</div>
+          <h2>Game Over</h2>
+          <p id="gameover-reason" class="subtitle">Your 3-second shadow caught up to you in the obsidian dark.</p>
+          <div class="menu-buttons">
+            <button id="btn-retry" class="primary-btn">Instant Restart (R)</button>
+            <button id="btn-gameover-menu" class="ghost-btn">Return to Main Menu</button>
+          </div>
+        </div>
+      </section>
 
-    <script src="script.js"></script>
+      <!-- Final Victory Overlay -->
+      <section id="overlay-victory" class="overlay">
+        <div class="modal-card victory-card">
+          <div class="tag-pill victory-pill">ALL QUARRIES HARMONIZED</div>
+          <h2>Spectroscope Mastered</h2>
+          <p class="subtitle">
+            You calibrated every elemental lock across the fractured obsidian caverns and escaped the trailing void shadow!
+          </p>
+          <div id="victory-stats" class="stats-row"></div>
+          <div class="menu-buttons">
+            <button id="btn-play-again" class="primary-btn">Play Again from Level 1</button>
+            <button id="btn-victory-menu" class="secondary-btn">Return to Main Menu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="controls-bar" class="controls-bar">
+      <span><strong>Move:</strong> WASD / Arrows</span>
+      <span><strong>Bands:</strong> 1 (Red) · 2 (Green) · 3 (Blue)</span>
+      <span><strong>Disperse:</strong> Space / Left Click (Mouse aims prism)</span>
+      <span><strong>Reset:</strong> R</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

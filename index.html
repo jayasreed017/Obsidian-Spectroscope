@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obsidian Spectroscope | G1472</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+
+        <header class="top-bar">
+            <div>
+                <h1>OBSIDIAN SPECTROSCOPE</h1>
+                <p>G1472 | The Volcanic Glass Adventure</p>
+            </div>
+            <button id="restartBtn">↻ Restart</button>
+        </header>
+
+        <div class="hud">
+            <div>LEVEL: <span id="level">1</span></div>
+            <div>LOCKS: <span id="locks">0 / 1</span></div>
+            <div>SPECTRUM: <span id="spectrum">RED</span></div>
+            <div>SHADOW: <span id="shadowStatus">ACTIVE</span></div>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="900" height="520"></canvas>
+
+            <div class="overlay" id="overlay">
+                <div class="overlay-content">
+                    <h2 id="overlayTitle">OBSIDIAN SPECTROSCOPE</h2>
+                    <p id="overlayMessage">
+                        Enter the volcanic glass quarry and master the light.
+                    </p>
+                    <button id="startBtn">START ADVENTURE</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <span>↑ ↓ ← → / WASD : Move</span>
+            <span>SPACE : Spectroscope</span>
+            <span>1 / 2 / 3 : Change Spectrum</span>
+            <span>ESC : Pause</span>
+        </div>
+
+        <div class="objective">
+            <h3>MISSION OBJECTIVE</h3>
+            <p id="objective">
+                Activate the elemental lock using the correct spectral band.
+            </p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
